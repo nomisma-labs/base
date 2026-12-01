@@ -2,9 +2,9 @@
 
 <!-- repo-description:begin -->
 `base` owns common definitions for Nomisma's core libraries: format-independent
-configuration types, enum declaration/stringification and forced-inlining macros, and an owning
-HTTPS/WSS URL module. Config types and macros have no third-party dependencies; URL parsing uses
-Boost.URL internally. Catch2 is used only for tests. Start with
+configuration types, path and file-stream utilities, enum and forced-inlining macros, and an owning
+HTTPS/WSS URL module. URL parsing uses Boost.URL and gzip streams use Boost.Iostreams.
+Catch2 is used only for tests. Start with
 [docs/base/README.md](docs/base/README.md).
 <!-- repo-description:end -->
 
@@ -12,7 +12,7 @@ Read and follow the rules every Nomisma repo shares: @docs/kit/agents.md
 
 Rules for this repo alone follow below.
 
-- Sources live in `src/base/config/` and `src/base/util/`. Preserve module `nom.config_types` and target
+- Sources live in `src/base/config_types/` and `src/base/util/`. Preserve module `nom.config_types` and target
   `nom::config_types`; these names intentionally differ from the repository name. There is
   currently no `nom.base` umbrella module. The installed CMake package is `base`.
 - `<base/util/enum.h>` provides only `NOM_ENUM(name, underlying_type, ...)` and `NOM_ENUM_TO_STRING`
@@ -21,7 +21,7 @@ Rules for this repo alone follow below.
 - `<base/util/force_inline.h>` provides `NOM_FORCE_INLINE` through `nom::base_force_inline`.
   It includes `inline` and requires `gnu::always_inline` support; keep annotated definitions
   reachable by importing callers. Use selectively and verify critical call sites in generated code.
-- `nom.url` exports `nom::url` through `nom::base_url`. Keep Boost types out of its public
+- `nom.util` exports `nom::url` through `nom::util`. Keep Boost types out of its public
   signatures, preserve encoded request targets, and keep config_types and enum targets
   independent of Boost at the link/interface level.
 - Keep format-specific parsers, mappings, conversion checks and dependencies in their adapter

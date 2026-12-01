@@ -5,7 +5,7 @@
 
 import std;
 
-import nom.url;
+import nom.util;
 
 static_assert(!std::is_default_constructible_v<nom::url>);
 static_assert(!std::is_convertible_v<std::string_view, nom::url>);

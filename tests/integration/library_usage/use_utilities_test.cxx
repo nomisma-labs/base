@@ -10,13 +10,21 @@
 import std;
 
 import consumer.enum_model;
-import nom.url;
+import nom.config_types;
+import nom.util;
 
 static_assert(enum_to_string(consumer::status::connected) == "connected");
 static_assert(std::is_same_v<decltype(std::declval<const nom::url&>().port()), std::uint16_t>);
 
 int main()
 {
+    const nom::config_path path{"~/feeds/../books"};
+    if (path.path != nom::resolve_home_prefix("~/feeds/../books") || &nom::read_fstream{}.stream() != &std::cin ||
+        &nom::write_fstream{}.stream() != &std::cout)
+    {
+        return 6;
+    }
+
     const nom::url endpoint("wss://[::1]:9443/feed%2Ftrades?symbol=BTC%2FUSD#local");
     if (endpoint.scheme() != "wss" || endpoint.host() != "::1" || endpoint.port() != 9443 ||
         endpoint.target() != "/feed%2Ftrades?symbol=BTC%2FUSD")

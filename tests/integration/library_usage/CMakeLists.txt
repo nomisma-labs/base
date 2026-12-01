@@ -11,7 +11,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 # Consumers must work without serialization libraries or the provider's test framework.
-# Boost.URL is a package dependency for the URL component, not a config_types link dependency.
+# The package discovers Boost for its URL and file-stream components.
 set(CMAKE_DISABLE_FIND_PACKAGE_nlohmann_json TRUE)
 set(CMAKE_DISABLE_FIND_PACKAGE_Catch2 TRUE)
 
@@ -42,7 +42,7 @@ target_link_libraries(enum_model PUBLIC nom::base_enum)
 
 add_executable(use_utilities use_utilities_test.cxx)
 nom_enable_std_modules(use_utilities)
-target_link_libraries(use_utilities PRIVATE enum_model nom::base_url)
+target_link_libraries(use_utilities PRIVATE enum_model nom::config_types nom::util)
 add_test(NAME use_utilities COMMAND use_utilities)
 
 # Forced-inline definitions must remain usable across a named-module boundary.

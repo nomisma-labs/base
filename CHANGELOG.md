@@ -6,6 +6,13 @@ and versions follow [Semantic Versioning](https://semver.org); how to release:
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-02
+
+- Import `nom.util` and link `nom::util` in place of `nom.url` and `nom::base_url`.
+  The module provides URLs, home-prefix expansion, and plain and gzip file streams.
+- Add `nom::config_path` to `nom.config_types`. Construction expands a leading home
+  directory and preserves the spelling of the remaining path.
+
 ## [0.6.1] - 2026-11-24
 
 - Support CMake 4.5 native `import std` and retain CMake 4.4 support through cmake_template v0.14.1.

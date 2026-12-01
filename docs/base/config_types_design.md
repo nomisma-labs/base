@@ -41,9 +41,8 @@ remain in the adapter; the common wrappers do not validate assignments.
 Data-only libraries and applications depend on `base` directly, linking `nom::config_types`
 and importing `nom.config_types`. They can use ordinary C++ initializers and their own
 validation functions without a configuration file. The config-types target brings no Boost,
-nlohmann/json, parsing or configuration-generation dependency. The `base` package also contains
-the [URL utility](utilities.md), which requires Boost.URL at build and package-discovery time;
-that dependency is not linked into the config-types target. Catch2 is used only by unit tests.
+nlohmann/json, parsing or configuration-generation dependency. The `base` package discovers Boost.URL and Boost.Iostreams for its
+[utilities](utilities.md). Catch2 is used only by unit tests.
 The component preserves its existing module and target names; there is no umbrella module.
 
 The binding itself remains format-specific: `<json_config/config.h>` includes

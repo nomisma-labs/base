@@ -32,6 +32,10 @@ static_assert(nom::is_config_member<nom::cfg_optional<consumer::connection_confi
 
 int main()
 {
+    const nom::config_path path{"./config"};
+    if (path.path != "./config")
+        return 4;
+
     nom::cfg_defaulted<consumer::connection_config> connection;
     if (!connection->validate() || connection->host != "localhost" || connection->port != 9000 ||
         *connection->timeout_s != 2.5 || connection->interface_name)

@@ -27,6 +27,9 @@ using namespace nom::cfg_types;
 cfg_optional<cfg_uint> worker_count;
 ```
 
+`nom::config_path` is a config-enabled string path in `nom.config_types`. Construction expands a leading home directory with `nom::resolve_home_prefix`.
+The stored string is available through `path`, conversion to `const std::string&`, and stream insertion.
+
 Numeric wrappers have a public `value` field, mutable and const `get()` accessors, and conversion
 to their underlying numeric type. Aggregate initialization is straightforward:
 
@@ -95,7 +98,7 @@ mapping. Ordinary C++ structures need no opt-in until they participate in such a
 
 ## Build and installation
 
-The repository builds `src/base/config/config_types.cppm` with the ordinary `nom_lib()` helper.
+The repository builds `src/base/config_types/config_types.cppm` with the ordinary `nom_lib()` helper.
 Data-only applications link `nom::config_types` and import `nom.config_types`:
 
 ```cmake
@@ -124,6 +127,4 @@ Consumers rebuild the module interface with their own compiler, under the normal
 The component retains the module and target names it had in `json_config`; there is no
 `nom.base` umbrella module. Standalone [consumer tests](../../tests/integration/library_usage/README.md)
 exercise both source and installed use without JSON or Catch2 package discovery and check
-that `nom::config_types` has no link dependencies. The `base` package also contains the
-[URL utility](utilities.md), so package discovery now requires Boost.URL even for a consumer
-that only links the standard-library-only configuration target.
+that `nom::config_types` has no link dependencies. The package discovers Boost.URL and Boost.Iostreams for its [utilities](utilities.md).

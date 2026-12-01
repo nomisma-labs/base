@@ -3,8 +3,8 @@
 <!-- repo-description:begin -->
 **base** provides common definitions for Nomisma's core libraries, including assembly,
 configuration and logging. It includes format-independent configuration types, enum and
-forced-inlining macros, and an owning HTTPS/WSS URL utility. Applications can construct and
-validate configuration values directly in C++, without a configuration file or serialization library.
+forced-inlining macros, file streams, path expansion and an owning HTTPS/WSS URL utility.
+Applications can construct and validate configuration values directly in C++, without a configuration file or serialization library.
 <!-- repo-description:end -->
 
 C++ builds and consumers use CMake 4.4.x, Ninja, GCC 16 or Clang 22, and libstdc++ 16
@@ -50,17 +50,25 @@ when building tests. See the [type guide](docs/base/config_types.md),
 [design note](docs/base/config_types_design.md), and
 [source and installed consumer tests](tests/integration/library_usage/README.md).
 
+## Paths and file streams
+
+| Module | CMake target | Purpose |
+| --- | --- | --- |
+| `nom.config_types` | `nom::config_types` | `config_path` stores a config-enabled string path with home-prefix expansion. |
+| `nom.util` | `nom::util` | `resolve_home_prefix` expands a leading home directory while preserving the rest of the path. |
+| `nom.util` | `nom::util` | `read_fstream` and `write_fstream` open plain or gzip files. An empty path selects stdin or stdout. |
+
 ## Enum and URL utilities
 
 Include `<base/util/enum.h>` and link `nom::base_enum` to define scoped enums with explicit underlying
 types, constexpr string names, and stream output using `NOM_ENUM`. `NOM_ENUM_TO_STRING` adds
-names and stream output to an existing enum. Import `nom.url` and link `nom::base_url` for
+names and stream output to an existing enum. Import `nom.util` and link `nom::util` for
 secure connection endpoints:
 
 ```cpp
 #include <base/util/enum.h>
 
-import nom.url;
+import nom.util;
 
 namespace example
 {
@@ -75,8 +83,7 @@ static_assert(enum_to_string(example::status::connected) == "connected");
 
 The URL utility owns its strings and has no individual component mutators. It preserves
 encoded path/query bytes and excludes fragments from HTTP request targets. The base build
-and package require Boost.URL 1.90 or newer; only `nom::base_url` links it. Config types and
-enum macros remain independent at the target level.
+and package require Boost 1.90 or newer with URL and Iostreams for their respective utilities.
 
 See [utilities and legacy comparison](docs/base/utilities.md) for the API contract, deliberate
 changes from the legacy helpers, limitations, examples, and validation instructions.
@@ -100,8 +107,7 @@ For module consumers, include the header in the global module fragment and keep 
 definition in the module interface. See the [inlining contract](docs/base/utilities.md#forced-inlining)
 for usage, compiler limitations and verification.
 
-Configuration sources live in `src/base/config/`; utility headers and `url.cppm` live in
-`src/base/util/`. Module imports and existing CMake target names remain unchanged.
+Configuration types live in `src/base/config_types/` and utilities in `src/base/util/`.
 
 ## Build
 

@@ -7,7 +7,7 @@ include(cmake/kit/std_modules.cmake)
 
 # The version lives only here; releases are tagged v<version> (docs/kit/build.md#versioning).
 project(base
-    VERSION 0.6.1
+    VERSION 0.7.0
     DESCRIPTION "Common definitions for Nomisma core libraries"
     LANGUAGES CXX)
 
@@ -20,8 +20,7 @@ if(nom_install)
         DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/${PROJECT_NAME})
 endif()
 
-# URL parsing is isolated in nom::base_url; the common types and enum macros do not link it.
-find_package(Boost 1.90 CONFIG REQUIRED COMPONENTS url)
+find_package(Boost 1.90 CONFIG REQUIRED COMPONENTS url iostreams)
 
 # Discover Catch2 before any code directory can register an inline test suite.
 if(nom_build_tests)

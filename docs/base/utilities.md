@@ -1,18 +1,26 @@
 # Utilities
 
-These utilities live in `src/base/util/` and are independent components in the `base` package.
+Import `nom.util` and link `nom::util` for the C++ utilities under `src/base/util/`.
+Include the macro headers directly when using them.
 
 | Component | Use | CMake target |
 |---|---|---|
 | Enum macros | `#include <base/util/enum.h>` | `nom::base_enum` |
 | Forced inlining | `#include <base/util/force_inline.h>` | `nom::base_force_inline` |
-| URL value | `import nom.url;` | `nom::base_url` |
+| URL value | `import nom.util;` | `nom::util` |
+| Home-prefix expansion | `import nom.util;` | `nom::util` |
+| Plain and gzip file streams | `import nom.util;` | `nom::util` |
 
-The existing `nom.config_types` module and `nom::config_types` target are unchanged. There is
-no `nom.base` umbrella module. The URL implementation uses Boost.URL 1.90 or newer; its public
-API exposes only standard-library types. The build and installed `base` package discover
-Boost.URL, but `config_types`, `base_enum` and `base_force_inline` do not link it. Avoiding that package
-discovery for config-only consumers would require separate/component package support.
+The build and installed package discover Boost.URL and Boost.Iostreams. Their types are private
+to the URL and file-stream implementations.
+
+`nom::resolve_home_prefix` expands a leading `~` for the current user and, on POSIX, `~user`
+for a named account. An unresolved prefix keeps its spelling. Remaining path components, repeated
+slashes and trailing separators are preserved.
+
+`nom::read_fstream` and `nom::write_fstream` expand the same prefix. An empty path selects
+stdin or stdout. A `.gz` suffix selects gzip. A writer creates parent directories and truncates
+the destination. Both wrappers are move-only and expose the selected stream through `stream()`.
 
 ## Enum contract
 
@@ -103,7 +111,7 @@ justify forcing it, since indiscriminate inlining can increase code size and ins
 
 ```cpp
 import std;
-import nom.url;
+import nom.util;
 
 const nom::url endpoint("wss://[::1]:9443/a%2Fb?symbol=BTC%2FUSD#local");
 // scheme(): "wss"
