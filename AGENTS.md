@@ -12,6 +12,10 @@ Read and follow the rules every Nomisma repo shares: @docs/kit/agents.md
 
 Rules for this repo alone follow below.
 
+- When releasing a change to `base`, update every direct dependent's submodule pin, even if
+  it needs no source edits. Release in dependency order and advance transitive consumers to
+  those releases. Verify that every recursive `external/base` pin resolves to the commit
+  tagged by the new `base` version.
 - Sources live in `src/base/config_types/` and `src/base/util/`. Preserve module `nom.config_types` and target
   `nom::config_types`; these names intentionally differ from the repository name. There is
   currently no `nom.base` umbrella module. The installed CMake package is `base`.

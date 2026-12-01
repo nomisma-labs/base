@@ -6,6 +6,10 @@ and versions follow [Semantic Versioning](https://semver.org); how to release:
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-02
+
+- Document how to synchronize direct and transitive dependents with each `base` release.
+
 ## [0.7.0] - 2026-12-02
 
 - Import `nom.util` and link `nom::util` in place of `nom.url` and `nom::base_url`.
