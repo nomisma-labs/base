@@ -54,7 +54,7 @@ when building tests. See the [type guide](docs/base/config_types.md),
 
 | Module | CMake target | Purpose |
 | --- | --- | --- |
-| `nom.config_types` | `nom::config_types` | `config_path` stores a config-enabled string path with home-prefix expansion. |
+| `nom.config_types` | `nom::config_types` | `cfg_path` stores a config-enabled string path with home-prefix expansion. |
 | `nom.util` | `nom::util` | `resolve_home_prefix` expands a leading home directory while preserving the rest of the path. |
 | `nom.util` | `nom::util` | `read_fstream` and `write_fstream` open plain or gzip files. An empty path selects stdin or stdout. |
 

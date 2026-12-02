@@ -12,13 +12,13 @@ import std;
 import nom.config_types;
 import nom.util;
 
-static_assert(nom::is_config_value<nom::config_path>);
+static_assert(nom::is_config_value<nom::cfg_path>);
 
 TEST_CASE("Configuration paths preserve the spelling of ordinary strings")
 {
     const std::string spelling = "./capture//books/../trades.gz";
-    REQUIRE(nom::config_path{}.path.empty());
-    const nom::config_path path{spelling};
+    REQUIRE(nom::cfg_path{}.path.empty());
+    const nom::cfg_path path{spelling};
     const std::string& value = path;
     REQUIRE(value == spelling);
 
@@ -40,10 +40,10 @@ TEST_CASE("A leading home prefix expands without changing the rest of the path")
     }
 #endif
     const std::string prefix = home ? home : "~";
-    REQUIRE(nom::config_path{"~"}.path == prefix);
+    REQUIRE(nom::cfg_path{"~"}.path == prefix);
     const std::string spelling = "~//capture/../trades/";
     const auto expected = prefix + "//capture/../trades/";
-    const nom::config_path path{spelling};
+    const nom::cfg_path path{spelling};
     const std::string& value = path;
     REQUIRE(value == expected);
 
@@ -57,9 +57,12 @@ TEST_CASE("A named user's home comes from the account database")
     if (!account || !account->pw_dir)
         SKIP("No root account in the account database");
     const auto expected = std::string(account->pw_dir) + "/data";
-    const nom::config_path path{"~root/data"};
+    const nom::cfg_path path{"~root/data"};
     const std::string& value = path;
     REQUIRE(value == expected);
+
+    const auto invalid = std::string("~root") + '\0' + "unknown/data";
+    REQUIRE(nom::cfg_path{invalid}.path == invalid);
 }
 #endif
 

@@ -48,6 +48,8 @@ namespace nom::detail
         if (!path.starts_with('~'))
             return path;
         const auto prefix = std::string_view(path).substr(0, path.find('/'));
+        if (prefix.contains('\0'))
+            return path;
         if (const auto home = get_home_dir(std::string(prefix.substr(1))))
             path.replace(0, prefix.size(), *home);
         return path;

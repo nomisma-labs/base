@@ -32,7 +32,7 @@ static_assert(nom::is_config_member<nom::cfg_optional<consumer::connection_confi
 
 int main()
 {
-    const nom::config_path path{"./config"};
+    const nom::cfg_path path{"./config"};
     if (path.path != "./config")
         return 4;
 

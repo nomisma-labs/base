@@ -27,7 +27,7 @@ using namespace nom::cfg_types;
 cfg_optional<cfg_uint> worker_count;
 ```
 
-`nom::config_path` is a config-enabled string path in `nom.config_types`. Construction expands a leading home directory with `nom::resolve_home_prefix`.
+`nom::cfg_path` is a config-enabled string path in `nom.config_types`. Construction expands a leading home directory with `nom::resolve_home_prefix`.
 The stored string is available through `path`, conversion to `const std::string&`, and stream insertion.
 
 Numeric wrappers have a public `value` field, mutable and const `get()` accessors, and conversion

@@ -2,9 +2,8 @@
 # SPDX-License-Identifier: MIT
 
 nom_lib(config_types IMPORT_STD STATIC
-    MODULES config_types/config_types.cppm config_types/config_path.cppm
-    SOURCES config_types/config_path.cpp)
-target_include_directories(config_types PRIVATE ${PROJECT_SOURCE_DIR}/src)
+    MODULES config_types/config_types.cppm config_types/cfg_path.cppm
+    HEADERS util/detail/resolve_home_prefix.h)
 
 nom_lib(base_enum HEADERS util/enum.h)
 nom_lib(base_force_inline HEADERS util/force_inline.h)

@@ -5,7 +5,7 @@ export module nom.config_types;
 
 import std;
 
-export import :config_path;
+export import :cfg_path;
 
 export namespace nom
 {
@@ -92,9 +92,9 @@ export namespace nom
         using ::nom::cfg_bool;
         using ::nom::cfg_double;
         using ::nom::cfg_int;
+        using ::nom::cfg_path;
         using ::nom::cfg_string;
         using ::nom::cfg_uint;
-        using ::nom::config_path;
 
         using ::nom::cfg_defaulted;
         using ::nom::cfg_map;

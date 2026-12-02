@@ -18,7 +18,7 @@ static_assert(std::is_same_v<decltype(std::declval<const nom::url&>().port()), s
 
 int main()
 {
-    const nom::config_path path{"~/feeds/../books"};
+    const nom::cfg_path path{"~/feeds/../books"};
     if (path.path != nom::resolve_home_prefix("~/feeds/../books") || &nom::read_fstream{}.stream() != &std::cin ||
         &nom::write_fstream{}.stream() != &std::cout)
     {
