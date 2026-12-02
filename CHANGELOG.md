@@ -6,6 +6,10 @@ and versions follow [Semantic Versioning](https://semver.org); how to release:
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-02
+
+- Export the microsecond system clock as `nom::clock` from `nom.util`, including UTC text and Unix timestamp conversions.
+
 ## [0.8.0] - 2026-12-02
 
 - Rename `nom::config_path` to `nom::cfg_path` and define the type and constructor in one module partition.

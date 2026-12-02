@@ -3,7 +3,7 @@
 <!-- repo-description:begin -->
 **base** provides common definitions for Nomisma's core libraries, including assembly,
 configuration and logging. It includes format-independent configuration types, enum and
-forced-inlining macros, file streams, path expansion and an owning HTTPS/WSS URL utility.
+forced-inlining macros, a UTC system clock, file streams, path expansion and an owning HTTPS/WSS URL utility.
 Applications can construct and validate configuration values directly in C++, without a configuration file or serialization library.
 <!-- repo-description:end -->
 

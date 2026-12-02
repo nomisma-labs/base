@@ -13,6 +13,7 @@ import consumer.enum_model;
 import nom.config_types;
 import nom.util;
 
+static_assert(nom::clock::ts(nom::clock::from_ts(-1)) == -1);
 static_assert(enum_to_string(consumer::status::connected) == "connected");
 static_assert(std::is_same_v<decltype(std::declval<const nom::url&>().port()), std::uint16_t>);
 

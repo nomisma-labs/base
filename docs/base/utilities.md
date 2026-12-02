@@ -7,6 +7,7 @@ Include the macro headers directly when using them.
 |---|---|---|
 | Enum macros | `#include <base/util/enum.h>` | `nom::base_enum` |
 | Forced inlining | `#include <base/util/force_inline.h>` | `nom::base_force_inline` |
+| UTC system clock | `import nom.util;` | `nom::util` |
 | URL value | `import nom.util;` | `nom::util` |
 | Home-prefix expansion | `import nom.util;` | `nom::util` |
 | Plain and gzip file streams | `import nom.util;` | `nom::util` |
@@ -21,6 +22,14 @@ slashes and trailing separators are preserved.
 `nom::read_fstream` and `nom::write_fstream` expand the same prefix. An empty path selects
 stdin or stdout. A `.gz` suffix selects gzip. A writer creates parent directories and truncates
 the destination. Both wrappers are move-only and expose the selected stream through `stream()`.
+
+## Clock
+
+`nom::clock::now()` returns a system time point with microsecond precision. `ts()` and
+`from_ts()` convert between that time point and signed Unix microseconds. `unix_seconds()`,
+`unix_milliseconds()` and `hour_start()` round down to their respective units.
+`format_utc()` and `parse_utc()` round-trip UTC text such as `2026-11-30 15:52:47.916264Z`.
+Invalid text returns an empty optional.
 
 ## Enum contract
 

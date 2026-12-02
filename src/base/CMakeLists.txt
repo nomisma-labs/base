@@ -8,7 +8,7 @@ nom_lib(config_types IMPORT_STD STATIC
 nom_lib(base_enum HEADERS util/enum.h)
 nom_lib(base_force_inline HEADERS util/force_inline.h)
 nom_lib(util IMPORT_STD STATIC
-    MODULES util/util.cppm util/url.cppm util/resolve_home_prefix.cppm util/fstream.cppm
+    MODULES util/util.cppm util/clock.cppm util/url.cppm util/resolve_home_prefix.cppm util/fstream.cppm
     SOURCES util/url.cpp util/resolve_home_prefix.cpp util/fstream.cpp
     PUBLIC_DEPS nom::base_enum nom::base_force_inline
     PRIVATE_DEPS Boost::url Boost::iostreams)
