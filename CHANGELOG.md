@@ -6,6 +6,10 @@ and versions follow [Semantic Versioning](https://semver.org); how to release:
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-09
+
+- Add scoped GCC 16 diagnostic macros and a function-level noinline workaround in `<base/util/compiler_workarounds.h>`.
+
 ## [0.9.0] - 2026-12-02
 
 - Export the microsecond system clock as `nom::clock` from `nom.util`, including UTC text and Unix timestamp conversions.

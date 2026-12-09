@@ -7,6 +7,7 @@ Include the macro headers directly when using them.
 |---|---|---|
 | Enum macros | `#include <base/util/enum.h>` | `nom::base_enum` |
 | Forced inlining | `#include <base/util/force_inline.h>` | `nom::base_force_inline` |
+| GCC 16 diagnostics | `#include <base/util/compiler_workarounds.h>` | `nom::base_compiler_workarounds` |
 | UTC system clock | `import nom.util;` | `nom::util` |
 | URL value | `import nom.util;` | `nom::util` |
 | Home-prefix expansion | `import nom.util;` | `nom::util` |
@@ -70,6 +71,14 @@ does not promise an unlimited preprocessor list size.
 To declare/export an enum inside a named module, include the header in the global module
 fragment, then expand the macro in an exported namespace. The source and installed consumers
 exercise this pattern.
+
+## GCC 16 diagnostic scopes
+
+Use `NOM_GCC16_IGNORE_BEGIN("-W...")` and `NOM_GCC16_IGNORE_END` around code that triggers a
+known GCC 16 false positive. The end restores the previous diagnostic settings. For
+`-Wmaybe-uninitialized`, `NOM_GCC16_IGNORE_MAYBE_UNINITIALIZED(...)` wraps a single region.
+For a function whose inlining triggers a false diagnostic, annotate it with `NOM_GCC16_NOINLINE`.
+Other compilers compile the code with their ordinary diagnostic and inlining settings.
 
 ## Forced inlining
 
