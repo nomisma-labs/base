@@ -6,6 +6,12 @@ and versions follow [Semantic Versioning](https://semver.org); how to release:
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-09
+
+- Replace `nom::base_enum`, `nom::base_force_inline` and `nom::base_compiler_workarounds` with
+  one header-only CMake target, `nom::base_headers`. Link it directly for the macro headers
+  or use them through `nom::util`. The include paths stay the same.
+
 ## [0.10.0] - 2026-12-09
 
 - Add scoped GCC 16 diagnostic macros and a function-level noinline workaround in `<base/util/compiler_workarounds.h>`.

@@ -34,11 +34,16 @@ if(config_dependencies)
     message(FATAL_ERROR "config_types must remain dependency-free: ${config_dependencies}")
 endif()
 
+get_target_property(header_dependencies nom::base_headers INTERFACE_LINK_LIBRARIES)
+if(header_dependencies)
+    message(FATAL_ERROR "base_headers must remain dependency-free: ${header_dependencies}")
+endif()
+
 # A consumer module expands the macros and exports its enum and generated overloads.
 add_library(enum_model STATIC)
 nom_enable_std_modules(enum_model)
 target_sources(enum_model PUBLIC FILE_SET CXX_MODULES FILES enum_model.cppm)
-target_link_libraries(enum_model PUBLIC nom::base_enum)
+target_link_libraries(enum_model PUBLIC nom::base_headers)
 
 add_executable(use_utilities use_utilities_test.cxx)
 nom_enable_std_modules(use_utilities)
@@ -49,7 +54,7 @@ add_test(NAME use_utilities COMMAND use_utilities)
 add_library(force_inline_model STATIC)
 nom_enable_std_modules(force_inline_model)
 target_sources(force_inline_model PUBLIC FILE_SET CXX_MODULES FILES force_inline_model.cppm)
-target_link_libraries(force_inline_model PUBLIC nom::base_force_inline)
+target_link_libraries(force_inline_model PUBLIC nom::base_headers)
 
 add_executable(use_force_inline use_force_inline_test.cxx)
 nom_enable_std_modules(use_force_inline)

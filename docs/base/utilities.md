@@ -1,13 +1,14 @@
 # Utilities
 
 Import `nom.util` and link `nom::util` for the C++ utilities under `src/base/util/`.
-Include the macro headers directly when using them.
+For the macro headers alone, link `nom::base_headers` and include the headers you use.
+`nom::util` also provides them through its public dependency on `nom::base_headers`.
 
 | Component | Use | CMake target |
 |---|---|---|
-| Enum macros | `#include <base/util/enum.h>` | `nom::base_enum` |
-| Forced inlining | `#include <base/util/force_inline.h>` | `nom::base_force_inline` |
-| GCC 16 diagnostics | `#include <base/util/compiler_workarounds.h>` | `nom::base_compiler_workarounds` |
+| Enum macros | `#include <base/util/enum.h>` | `nom::base_headers` |
+| Forced inlining | `#include <base/util/force_inline.h>` | `nom::base_headers` |
+| GCC 16 diagnostics | `#include <base/util/compiler_workarounds.h>` | `nom::base_headers` |
 | UTC system clock | `import nom.util;` | `nom::util` |
 | URL value | `import nom.util;` | `nom::util` |
 | Home-prefix expansion | `import nom.util;` | `nom::util` |
@@ -83,7 +84,7 @@ Other compilers compile the code with their ordinary diagnostic and inlining set
 ## Forced inlining
 
 `<base/util/force_inline.h>` defines `NOM_FORCE_INLINE` as `[[gnu::always_inline]] inline`.
-Link the header-only `nom::base_force_inline` target to obtain the include path, including
+Link the header-only `nom::base_headers` target to obtain the include path, including
 from an installed package. The header has no includes or link dependencies and rejects
 compilers without the attribute. GCC 16 and Clang 22 support it.
 

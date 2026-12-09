@@ -11,7 +11,8 @@ C++ builds and consumers use CMake 4.4.x, Ninja, GCC 16 or Clang 22, and libstdc
 standard-library module sources. Enable std module detection before the consumer's first
 `project()` and call `nom_enable_std_modules(target)` on each compiled consumer target.
 See [standard-library module setup](docs/kit/build.md#modules), including package consumers
-without the kit. Macro headers remain textual includes before imports.
+without the kit. Link `nom::base_headers` for the enum, forced-inlining and GCC diagnostic
+headers. `nom::util` also provides them. Include each macro header before imports.
 
 ## Configuration types
 
@@ -60,7 +61,7 @@ when building tests. See the [type guide](docs/base/config_types.md),
 
 ## Enum and URL utilities
 
-Include `<base/util/enum.h>` and link `nom::base_enum` to define scoped enums with explicit underlying
+Include `<base/util/enum.h>` and link `nom::base_headers` to define scoped enums with explicit underlying
 types, constexpr string names, and stream output using `NOM_ENUM`. `NOM_ENUM_TO_STRING` adds
 names and stream output to an existing enum. Import `nom.util` and link `nom::util` for
 secure connection endpoints:
@@ -90,7 +91,7 @@ changes from the legacy helpers, limitations, examples, and validation instructi
 
 ## Forced inlining
 
-Include `<base/util/force_inline.h>` and link `nom::base_force_inline`:
+Include `<base/util/force_inline.h>` and link `nom::base_headers`:
 
 ```cpp
 #include <base/util/force_inline.h>

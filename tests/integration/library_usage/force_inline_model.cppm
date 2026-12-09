@@ -3,6 +3,7 @@
 
 module;
 
+#include <base/util/compiler_workarounds.h>
 #include <base/util/force_inline.h>
 
 export module consumer.force_inline_model;

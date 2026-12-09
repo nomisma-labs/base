@@ -3,8 +3,8 @@
 This standalone project constructs connection settings, checks C++ defaults, modifies values,
 stores them in nested containers, and runs application validation. It imports
 `nom.config_types` and links `nom::config_types`, with no configuration format or file.
-The consumer checks that `nom::config_types` has no link dependencies. nlohmann/json and
-Catch2 package discovery are disabled. The package discovers Boost.URL and Boost.Iostreams.
+The consumer checks that `nom::config_types` and `nom::base_headers` have no link dependencies.
+nlohmann/json and Catch2 package discovery are disabled. The package discovers Boost.URL and Boost.Iostreams.
 
 A second executable imports `nom.util` and a consumer-defined module which expands the enum
 macros. It checks IPv6 host extraction, encoded request targets without fragments, enum
@@ -13,7 +13,7 @@ checks config-path expansion and standard-stream selection.
 
 A third executable imports a consumer module with `NOM_FORCE_INLINE` free functions, a class
 member and a constexpr template, and also expands the macro in an ordinary translation unit.
-It exercises the new `<base/util/force_inline.h>` header and `nom::base_force_inline` target.
+Both consumer modules link `nom::base_headers`. Together they include all three public macro headers.
 These compile/runtime checks validate usage across module and package boundaries; they do
 not replace inspecting generated code at performance-critical call sites.
 
