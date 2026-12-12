@@ -115,8 +115,8 @@ The attribute bypasses ordinary inlining cost heuristics. It does not make unava
 definitions visible, resolve arbitrary indirect calls, or make recursive/coroutine calls
 universally inlineable. GCC diagnoses failure to inline a supported direct call; Clang
 explicitly does not guarantee substitution in every situation. See the
-[GCC attribute documentation](https://gcc.gnu.org/onlinedocs/gcc/Common-Attributes.html#always_inline)
-and [Clang attribute documentation](https://clang.llvm.org/docs/AttributeReference.html#always-inline-force-inline).
+[GCC attribute documentation][gcc-inline]
+and [Clang attribute documentation][clang-inline].
 
 Check critical importing call sites using compiler optimization reports and generated assembly
 with the production flags. GCC provides `-fopt-info-inline-optimized-missed`; Clang provides
@@ -204,3 +204,6 @@ Enum and URL utilities were introduced in `base` v0.2.1. The `util/` include lay
 `NOM_FORCE_INLINE` are available starting with v0.2.2; older versions use `<base/enum.h>`.
 
 The numeric URL port, four-component constructor, and stream operator are available in v0.3.0.
+
+[gcc-inline]: https://gcc.gnu.org/onlinedocs/gcc/Common-Attributes.html#always_inline
+[clang-inline]: https://clang.llvm.org/docs/AttributeReference.html#always-inline-force-inline

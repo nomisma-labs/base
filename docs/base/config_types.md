@@ -107,7 +107,7 @@ nom_app(my_app SOURCES main.cpp DEPS nom::config_types)
 
 The target is a position-independent static library and depends only on the standard library.
 JSON applications link `nom::json_config` from
-[json_config](https://github.com/nomisma-labs/json_config), which supplies the common target
+[json_config][json-config], which supplies the common target
 transitively and re-exports its module.
 
 The common target and its module source are installed in the `base` CMake package when
@@ -120,11 +120,16 @@ nom_enable_std_modules(app)
 ```
 
 Consumers rebuild the module interface with their own compiler, under the normal
-[module requirements](../kit/build.md#modules). A library exposing these types links
+[module requirements][modules]. A library exposing these types links
 `nom::config_types` through `PUBLIC_DEPS` and lists `base` in its
 `nom_install_package(DEPENDENCIES ...)`.
 
 The component retains the module and target names it had in `json_config`; there is no
-`nom.base` umbrella module. Standalone [consumer tests](../../tests/integration/library_usage/README.md)
+`nom.base` umbrella module. Standalone [consumer tests][consumer]
 exercise both source and installed use without JSON or Catch2 package discovery and check
-that `nom::config_types` has no link dependencies. The package discovers Boost.URL and Boost.Iostreams for its [utilities](utilities.md).
+that `nom::config_types` has no link dependencies. The package discovers Boost.URL and Boost.Iostreams for its [utilities][utilities].
+
+[json-config]: https://github.com/nomisma-labs/json_config
+[modules]: ../kit/build.md#modules
+[consumer]: ../../tests/integration/library_usage/README.md
+[utilities]: utilities.md

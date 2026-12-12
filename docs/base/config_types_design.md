@@ -1,7 +1,7 @@
 # Config types and serialization dependencies
 
 The `base` repository owns the format-independent `nom.config_types` module. The
-[json_config](https://github.com/nomisma-labs/json_config) repository depends on it and owns
+[json_config][json-config] repository depends on it and owns
 JSON mapping, checked conversions, and presence handling. Common data definitions stay
 independent of the adapters that load or serialize them.
 
@@ -10,7 +10,7 @@ independent of the adapters that load or serialize them.
 nlohmann/json allows numeric conversions that can lose information: mapping
 `1.5` to an ordinary C++ `int` produces `1`. Application `validate()` runs after
 mapping and cannot detect that the fractional part was discarded. Its
-[conditional number conversion guidance](https://json.nlohmann.me/features/types/number_handling/#number-conversion)
+[conditional number conversion guidance][number-conversion]
 recommends checking the stored type and destination range before conversion.
 
 `nom::cfg_int`, `cfg_uint`, and `cfg_double` give us types whose JSON
@@ -19,7 +19,7 @@ inside native containers, without a separate serializer or container traversal.
 `NOM_JCONFIG` restricts mapped members to config-enabled types so ordinary numeric
 members cannot accidentally bypass the checks. The supported types and their
 exact conversion rules are listed in the
-[JSON implementation notes](https://github.com/nomisma-labs/json_config/blob/master/docs/json_config/nlohmann_implementation.md#config-enabled-types).
+[JSON implementation notes][config-enabled-types].
 
 These checks apply at the serialization boundary. The types still expose mutable
 C++ values; application validation handles domain rules. Separately,
@@ -27,7 +27,7 @@ C++ values; application validation handles domain rules. Separately,
 
 ## Common types and format adapters
 
-The [common module](config_types.md) defines numeric wrappers, standard
+The [common module][config-types] defines numeric wrappers, standard
 string, boolean and container aliases, presence wrappers, and config-type
 eligibility. Types live in `nom`, with convenience aliases in `nom::cfg_types`.
 The module depends only on the standard library; applications can construct and
@@ -42,7 +42,7 @@ Data-only libraries and applications depend on `base` directly, linking `nom::co
 and importing `nom.config_types`. They can use ordinary C++ initializers and their own
 validation functions without a configuration file. The config-types target brings no Boost,
 nlohmann/json, parsing or configuration-generation dependency. The `base` package discovers Boost.URL and Boost.Iostreams for its
-[utilities](utilities.md). Catch2 is used only by unit tests.
+[utilities][utilities]. Catch2 is used only by unit tests.
 The component preserves its existing module and target names; there is no umbrella module.
 
 The binding itself remains format-specific: `<json_config/config.h>` includes
@@ -65,3 +65,9 @@ exceeds the range of a TOML adapter using signed 64-bit integers.
 
 The common module supplies no field reflection or serialization framework.
 Sharing member declarations between format mappings remains a separate decision.
+
+[json-config]: https://github.com/nomisma-labs/json_config
+[number-conversion]: https://json.nlohmann.me/features/types/number_handling/#number-conversion
+[config-enabled-types]: https://github.com/nomisma-labs/json_config/blob/master/docs/json_config/nlohmann_implementation.md#config-enabled-types
+[config-types]: config_types.md
+[utilities]: utilities.md

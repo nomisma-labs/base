@@ -1,10 +1,15 @@
 # Changelog
 
-Notable changes to this repo. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and versions follow [Semantic Versioning](https://semver.org); how to release:
-[docs/kit/build.md](docs/kit/build.md#versioning).
+Notable changes to this repo. The format follows [Keep a Changelog][format],
+and versions follow [Semantic Versioning][semver]; how to release:
+[docs/kit/build.md][versioning].
 
 ## [Unreleased]
+
+## [0.11.1] - 2026-12-13
+
+- Move Markdown link definitions to the end of each document and sync the shared kit from
+  `cmake_template` v0.14.3.
 
 ## [0.11.0] - 2026-12-09
 
@@ -47,3 +52,7 @@ and versions follow [Semantic Versioning](https://semver.org); how to release:
   Consumers must update their pinned base commit; public APIs and runtime behavior are unchanged.
 - Consolidate the current configuration types, enum and forced-inlining macros, and URL module
   in this release, with the existing source and installed-package integration checks.
+
+[format]: https://keepachangelog.com/en/1.1.0/
+[semver]: https://semver.org
+[versioning]: docs/kit/build.md#versioning

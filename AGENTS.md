@@ -5,7 +5,7 @@
 configuration types, path and file-stream utilities, enum and forced-inlining macros, and an owning
 HTTPS/WSS URL module. URL parsing uses Boost.URL and gzip streams use Boost.Iostreams.
 Catch2 is used only for tests. Start with
-[docs/base/README.md](docs/base/README.md).
+[docs/base/README.md][base].
 <!-- repo-description:end -->
 
 Read and follow the rules every Nomisma repo shares: @docs/kit/agents.md
@@ -33,3 +33,5 @@ Rules for this repo alone follow below.
 - Keep format-specific parsers, mappings, conversion checks and dependencies in their adapter
   repositories. Common config wrappers are transparent storage; applications validate domain
   rules and adapters validate source representations.
+
+[base]: docs/base/README.md
